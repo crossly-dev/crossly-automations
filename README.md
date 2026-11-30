@@ -1,5 +1,7 @@
 # crossly-automations — community recipe library
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/docs-crossly.net-0a7cff.svg)](https://crossly.net/docs/api-automation)
+
 Drop-in automation recipes for [Crossly](https://crossly.net).
 Each `.json` file is a portable recipe — paste it into the **Import** dialog at
 `/automation`, or POST it to `/api/automation/rules/import`. No code, no setup.
@@ -103,6 +105,12 @@ or browse it in the app at [`/automation`](https://crossly.net/automation).
 If your recipe uses a trigger or action that isn't in the catalog yet, open
 an issue in the main `crossly` repo first — the recipe will be blocked from
 merging here until the catalog ships.
+
+## Links
+
+- [Create a free Crossly account](https://crossly.net/register)
+- [Automation API docs](https://crossly.net/docs/api-automation)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 
 ## License
 
