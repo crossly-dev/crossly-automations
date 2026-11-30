@@ -1,7 +1,7 @@
 <!--
 Thanks for contributing a recipe! Run the local validator before pushing:
 
-    node scripts/validate.mjs recipes/<platform>/<your-file>.json
+    node scripts/validate.mjs recipes/<platform>/<your-file>.crossly-recipe.json
 
 The CI workflow runs both schema validation (always blocks) and a live-catalog
 check (warning only — flag in review if it fails).
@@ -13,7 +13,7 @@ check (warning only — flag in review if it fails).
 
 ## Recipe file(s) added
 
-<!-- e.g. recipes/poshmark/share-closet-9am.json -->
+<!-- e.g. recipes/poshmark/share-closet-9am.crossly-recipe.json -->
 
 ## Tested in your own Crossly account?
 

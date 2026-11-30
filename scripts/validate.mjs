@@ -2,8 +2,12 @@
 /**
  * Validate one or more recipe JSON files against the v1 schema.
  *
- *   node scripts/validate.mjs recipes/poshmark/share-closet-9am.json
- *   node scripts/validate.mjs recipes/**\/*.json
+ *   node scripts/validate.mjs recipes/poshmark/share-closet-9am.crossly-recipe.json
+ *   node scripts/validate.mjs recipes/*\/*.json
+ *
+ * Every recipe file must be named `<slug>.crossly-recipe.json`: that suffix is
+ * the SchemaStore fileMatch that makes editors validate it, so a bare `.json`
+ * fails here rather than silently losing editor support.
  *
  * Catalog-aware checks (does this trigger type exist? does config match the
  * type's schema?) require the live API and are run server-side by
@@ -22,6 +26,8 @@ import addFormats from 'ajv-formats';
 const schemaPath = resolve(import.meta.dirname, '..', 'schema', 'automation-recipe.v1.json');
 const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
 
+const RECIPE_SUFFIX = '.crossly-recipe.json';
+
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 const validate = ajv.compile(schema);
@@ -38,6 +44,12 @@ for (const file of files) {
   const abs = resolve(file);
   let rel = relative(process.cwd(), abs);
   if (!rel) rel = file;
+
+  if (!abs.endsWith(RECIPE_SUFFIX)) {
+    failed += 1;
+    console.error(`✖ ${rel} — recipe files must end in ${RECIPE_SUFFIX} (e.g. share-closet-9am${RECIPE_SUFFIX})`);
+    continue;
+  }
 
   let data;
   try {

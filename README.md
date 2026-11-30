@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/docs-crossly.net-0a7cff.svg)](https://crossly.net/docs/api-automation)
 
 Drop-in automation recipes for [Crossly](https://crossly.net).
-Each `.json` file is a portable recipe — paste it into the **Import** dialog at
+Each `.crossly-recipe.json` file is a portable recipe — paste it into the **Import** dialog at
 `/automation`, or POST it to `/api/automation/rules/import`. No code, no setup.
 
 Live demo: <https://crossly.net>
@@ -33,7 +33,7 @@ condition, action, and platform list at a glance.
 **From the web app** (easiest):
 1. Open [`/automation`](https://crossly.net/automation)
 2. Click **Import**
-3. Paste the JSON or upload the `.json` file
+3. Paste the JSON or upload the `.crossly-recipe.json` file
 4. Click **Validate** → review → **Import**
 5. By default the rule is imported **inactive** — flip it on when ready
 
@@ -42,7 +42,7 @@ condition, action, and platform list at a glance.
 curl -X POST https://crossly.net/api/automation/rules/import \
   -H "Authorization: Bearer $CROSSLY_PAT" \
   -H "Content-Type: application/json" \
-  -d @recipes/poshmark/share-closet-9am.json
+  -d @recipes/poshmark/share-closet-9am.crossly-recipe.json
 ```
 
 Add `?activate=true` to flip the rule on immediately instead of inactive.
@@ -52,10 +52,10 @@ Add `?activate=true` to flip the rule on immediately instead of inactive.
 We accept PRs. To submit:
 
 1. Pick a folder under `recipes/` matching the platform (or `multi/` for
-   cross-platform), and write your recipe as a `.json` file.
+   cross-platform), and write your recipe as a `<slug>.crossly-recipe.json` file.
 2. Validate it locally:
    ```bash
-   node scripts/validate.mjs recipes/poshmark/your-recipe.json
+   node scripts/validate.mjs recipes/poshmark/your-recipe.crossly-recipe.json
    ```
 3. Open a PR. The validate workflow runs on every PR and blocks merges if
    anything fails the schema.
@@ -63,13 +63,16 @@ We accept PRs. To submit:
 ### Naming
 
 Use kebab-case slugs that describe what the recipe **does**, not what it's
-called in your head. `share-closet-9am.json` ≫ `my-morning-thing.json`.
+called in your head, and end the file name in `.crossly-recipe.json`:
+`share-closet-9am.crossly-recipe.json` ≫ `my-morning-thing.json`. The suffix is
+what lets editors pick up the schema, and the validator rejects any recipe
+file without it.
 
 ### Recipe shape (v1)
 
 ```jsonc
 {
-  "$schema": "https://crossly.net/schemas/automation-recipe.v1.json",
+  "$schema": "https://crossly.net/schemas/automation-recipe-v1.json",
   "schemaVersion": 1,
   "name": "Share closet 9 AM",            // shown in the import preview
   "description": "Optional longer blurb",

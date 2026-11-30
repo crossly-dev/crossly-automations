@@ -3,7 +3,7 @@ name: Validate recipes
 on:
   pull_request:
     paths:
-      - 'recipes/**/*.json'
+      - 'recipes/**'
       - 'schema/**'
       - 'scripts/**'
       - 'package.json'
@@ -32,7 +32,7 @@ jobs:
         run: |
           set -e
           fail=0
-          for f in $(find recipes -name '*.json'); do
+          for f in $(find recipes -name '*.crossly-recipe.json'); do
             echo "→ $f"
             body=$(cat "$f")
             resp=$(curl -sS -X POST \
