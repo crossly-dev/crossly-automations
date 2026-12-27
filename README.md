@@ -1,41 +1,27 @@
-# crossly-automations — community recipe library
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">crossly-automations</h1>
+<p align="center">Community automation recipes for Crossly: drop-in JSON rules for closet sharing, price drops, relisting and post-sale messages.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/works-with-crossly.svg" alt="Works with Crossly" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-automations/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-automations" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-automation">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/docs-crossly.net-0a7cff.svg)](https://crossly.net/docs/api-automation)
-
-Drop-in automation recipes for [Crossly](https://crossly.net).
-Each `.crossly-recipe.json` file is a portable recipe — paste it into the **Import** dialog at
-`/automation`, or POST it to `/api/automation/rules/import`. No code, no setup.
-
-Live demo: <https://crossly.net>
-Schema reference: [`schema/automation-recipe.v1.json`](./schema/automation-recipe.v1.json)
-
----
-
-## Browsing the library
-
-Recipes live under [`recipes/`](./recipes), one folder per platform plus a
-`multi/` folder for cross-platform recipes:
-
-```
-recipes/
-├── poshmark/     share-closet-9am, send-offer-to-likers, ...
-├── depop/        refresh-listings, auto-followback, ...
-├── vinted/       auto-bump, daily-restock-check, ...
-├── facebook/     renew-listings, ...
-└── multi/        post-sale-thank-you, weekly-stale-discount, ...
-```
-
-Each file is a single recipe. Open it in your editor to see the trigger,
-condition, action, and platform list at a glance.
-
-## Using a recipe
+## Quick start
 
 **From the web app** (easiest):
 1. Open [`/automation`](https://crossly.net/automation)
 2. Click **Import**
 3. Paste the JSON or upload the `.crossly-recipe.json` file
 4. Click **Validate** → review → **Import**
-5. By default the rule is imported **inactive** — flip it on when ready
+5. By default the rule is imported **inactive** - flip it on when ready
 
 **From the API** (for agents, scripts, CI):
 ```bash
@@ -46,6 +32,30 @@ curl -X POST https://crossly.net/api/automation/rules/import \
 ```
 
 Add `?activate=true` to flip the rule on immediately instead of inactive.
+
+## Overview
+
+Drop-in automation recipes for [Crossly](https://crossly.net).
+Each `.crossly-recipe.json` file is a portable recipe - paste it into the **Import** dialog at
+`/automation`, or POST it to `/api/automation/rules/import`. No code, no setup.
+
+Live demo: <https://crossly.net>
+Schema reference: [`schema/automation-recipe.v1.json`](https://github.com/crossly-dev/crossly-automations/blob/main/schema/automation-recipe.v1.json)
+
+## Browsing the library
+
+Recipes live under [`recipes/`](https://github.com/crossly-dev/crossly-automations/tree/main/recipes), one folder per platform plus a
+`multi/` folder for cross-platform recipes:
+
+```
+recipes/
+├── poshmark/     share-closet-9am, send-offer-to-likers
+├── depop/        refresh-listings-nightly
+└── multi/        post-sale-thank-you, stale-listing-discount
+```
+
+Each file is a single recipe. Open it in your editor to see the trigger,
+condition, action, and platform list at a glance.
 
 ## Contributing a recipe
 
@@ -80,7 +90,7 @@ file without it.
     "type": "schedule.cron",
     "config": { "cron": "0 9 * * *", "timezone": "America/New_York" }
   },
-  "condition": {                           // optional — omit to fire on every trigger
+  "condition": {                           // optional - omit to fire on every trigger
     "type": "listing.has_tag",
     "config": { "tag": "summer" }
   },
@@ -106,7 +116,7 @@ curl https://crossly.net/api/v1/automation/catalog -H "Authorization: Bearer $CR
 or browse it in the app at [`/automation`](https://crossly.net/automation).
 
 If your recipe uses a trigger or action that isn't in the catalog yet, open
-an issue in the main `crossly` repo first — the recipe will be blocked from
+an issue in the main `crossly` repo first - the recipe will be blocked from
 merging here until the catalog ships.
 
 ## Links
@@ -118,3 +128,13 @@ merging here until the catalog ships.
 ## License
 
 MIT. Recipes contributed here are licensed under the same.
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
