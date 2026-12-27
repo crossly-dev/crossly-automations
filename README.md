@@ -107,7 +107,7 @@ file without it.
 ```
 
 Trigger / action / condition `type` values come from the live catalog. Read it
-with your API key (Settings → API on crossly.net):
+with your API key (Settings → API & developers → Personal Access Tokens on crossly.net):
 
 ```bash
 curl https://crossly.net/api/v1/automation/catalog -H "Authorization: Bearer $CROSSLY_API_KEY"
